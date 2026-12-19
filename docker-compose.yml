@@ -1,7 +1,7 @@
 services:
   frontend:
     build: ./frontend
-    container_name: assignment-frontend
+    container_name: frontend
     ports:
       - "3000:80"
     depends_on:
@@ -17,7 +17,7 @@ services:
 
   api:
     build: ./backend
-    container_name: assignment-api
+    container_name: api
     environment:
       PORT: 8080
       DB_HOST: postgres
@@ -44,7 +44,7 @@ services:
 
   postgres:
     image: postgres:16-alpine
-    container_name: assignment-postgres
+    container_name: postgres
     environment:
       POSTGRES_DB: taskdb
       POSTGRES_USER: appuser
@@ -61,7 +61,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: assignment-redis
+    container_name: redis
     command: ["redis-server", "--appendonly", "yes"]
     networks:
       - backend-net
