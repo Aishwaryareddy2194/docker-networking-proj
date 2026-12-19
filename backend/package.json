@@ -1,0 +1,15 @@
+{
+  "name": "docker-networking-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express API using PostgreSQL and Redis for Docker networking assignment",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "redis": "^4.7.0"
+  }
+}

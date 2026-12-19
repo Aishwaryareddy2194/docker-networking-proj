@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flowboard — Docker Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#182230;--muted:#718096;--line:#e8edf3;--bg:#f5f7fb;--purple:#6558d3;--purple2:#8278ed;--green:#159b72}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+    .shell{max-width:1160px;margin:auto;padding:34px 28px 60px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+    .brand{display:flex;align-items:center;gap:12px;font:800 20px Manrope,sans-serif;letter-spacing:-.6px}
+    .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#7165e8,#4435b5);display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 8px 18px #6558d344}
+    .live{display:flex;align-items:center;gap:8px;background:#e9f8f2;color:#16815f;border:1px solid #d5f0e5;border-radius:30px;padding:9px 14px;font-size:12px;font-weight:700}
+    .dot{height:7px;width:7px;border-radius:50%;background:#20b883;box-shadow:0 0 0 4px #20b88322}
+    .hero{background:linear-gradient(115deg,#24214f,#4d43a8 65%,#746be0);border-radius:25px;padding:34px 38px;color:white;position:relative;overflow:hidden;box-shadow:0 18px 40px #36307822}
+    .hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff20;border-radius:50%;right:-70px;top:-160px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}
+    .eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:700;color:#c9c5ff}
+    h1{font:800 clamp(27px,4vw,40px) Manrope,sans-serif;letter-spacing:-1.5px;margin:12px 0 9px}
+    .hero p{color:#d8d6ff;margin:0;max-width:550px;line-height:1.65;font-size:14px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 26px}
+    .stat,.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px #1d2b4407}
+    .stat{padding:18px 20px}.stat small{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px}.stat strong{display:block;font:800 25px Manrope;margin-top:7px}.stat span{font-size:11px;color:var(--green)}
+    .layout{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}
+    .panel{padding:23px}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    h2{font:800 17px Manrope;margin:0;letter-spacing:-.4px}.sub{font-size:12px;color:var(--muted);margin-top:5px}
+    .tag{background:#f0efff;color:#5c50c9;padding:6px 10px;border-radius:8px;font-size:10px;font-weight:700}
+    form{display:flex;gap:9px;margin:18px 0 20px}input{flex:1;min-width:0;border:1px solid #e2e6ef;border-radius:11px;padding:13px 14px;font:500 13px "DM Sans";outline:none}input:focus{border-color:#8c83ed;box-shadow:0 0 0 3px #7569e51c}
+    button{border:0;border-radius:11px;background:var(--purple);color:white;padding:0 18px;font:700 12px "DM Sans";cursor:pointer;transition:.2s}button:hover{background:#5145bf;transform:translateY(-1px)}
+    .task{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid #f0f2f6}.task:last-child{border:0}.check{height:21px;width:21px;border:1.5px solid #cbd2df;border-radius:7px;background:white;color:white;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}.check.done{background:#19a77a;border-color:#19a77a}.task-title{font-size:13px;font-weight:600;flex:1}.task-title.done{text-decoration:line-through;color:#a0a8b6}.delete{background:#fff0f0;color:#d45b64;padding:7px 10px;border-radius:8px;font-size:11px}
+    .empty{text-align:center;color:#9aa3b2;font-size:12px;padding:26px 0}
+    .service{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid #f0f2f6}.service:last-child{border:0}.service-icon{height:36px;width:36px;border-radius:11px;display:grid;place-items:center;font-size:16px}.service b{font-size:12px;display:block}.service small{font-size:10px;color:var(--muted)}.status{margin-left:auto;font-size:10px;font-weight:700;color:#16815f;background:#e9f8f2;padding:5px 8px;border-radius:20px}
+    .info{background:#f7f7ff;border:1px solid #eceaff;border-radius:12px;padding:13px;margin-top:17px;font-size:11px;color:#69649c;line-height:1.6}.info b{color:#4f469e}
+    footer{text-align:center;color:#9aa3b2;font-size:11px;margin-top:25px}
+    #notice{font-size:11px;color:#d45b64;min-height:15px}
+    @media(max-width:760px){.shell{padding:20px 15px}.hero{padding:27px 23px}.layout{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:21px}header{margin-bottom:22px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand"><div class="logo">✦</div> flowboard</div>
+    <div class="live"><span class="dot"></span> SYSTEM ONLINE</div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">Your workspace · Docker networking demo</div>
+    <h1>Make progress.<br>One task at a time.</h1>
+    <p>A clean little workspace powered by a Node.js API, PostgreSQL persistence and Redis caching — connected through private Docker networks.</p>
+  </section>
+  <section class="stats">
+    <div class="stat"><small>Total tasks</small><strong id="total">—</strong><span>↗ Stored in PostgreSQL</span></div>
+    <div class="stat"><small>Completed</small><strong id="completed">—</strong><span>✓ Progress tracked live</span></div>
+    <div class="stat"><small>API status</small><strong id="apiStatus">Checking</strong><span id="cacheSource">Connecting to services</span></div>
+  </section>
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-head"><div><h2>My tasks</h2><div class="sub">Capture what's on your mind.</div></div><span class="tag">TASK MANAGER</span></div>
+      <form id="taskForm"><input id="taskInput" maxlength="160" placeholder="e.g. Finish Docker assignment..." autocomplete="off" required><button type="submit">＋ Add task</button></form>
+      <div id="notice"></div>
+      <div id="taskList"><div class="empty">Loading your workspace…</div></div>
+    </section>
+    <aside class="panel">
+      <div class="panel-head"><div><h2>System overview</h2><div class="sub">Your app's service connections.</div></div><span class="tag">LIVE</span></div>
+      <div class="service"><div class="service-icon" style="background:#f0efff">◈</div><div><b>Frontend · Nginx</b><small>Public entry · host :3000</small></div><span class="status">ONLINE</span></div>
+      <div class="service"><div class="service-icon" style="background:#eaf3ff">⌘</div><div><b>Backend · Node.js</b><small>Private API · :8080</small></div><span class="status">ONLINE</span></div>
+      <div class="service"><div class="service-icon" style="background:#eaf8f1">▤</div><div><b>PostgreSQL</b><small>Persistent storage · :5432</small></div><span class="status">ONLINE</span></div>
+      <div class="service"><div class="service-icon" style="background:#fff3e8">⚡</div><div><b>Redis</b><small>Cache layer · :6379</small></div><span class="status">ONLINE</span></div>
+      <div class="info"><b>How it connects</b><br>Frontend → API → PostgreSQL + Redis. Docker DNS resolves service names, so no fixed container IP addresses are needed.</div>
+    </aside>
+  </main>
+  <footer>FLOWBOARD · Built for the Docker Networking & Persistent Volumes assignment</footer>
+</div>
+<script>
+const list = document.getElementById("taskList");
+const notice = document.getElementById("notice");
+async function request(url, options={}) {
+  const response = await fetch(url, {headers:{"Content-Type":"application/json"}, ...options});
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+function render(tasks) {
+  document.getElementById("total").textContent = tasks.length;
+  document.getElementById("completed").textContent = tasks.filter(t=>t.completed).length;
+  list.innerHTML = "";
+  if (!tasks.length) { list.innerHTML='<div class="empty">No tasks yet. Add your first one above ✨</div>'; return; }
+  tasks.forEach(task=>{
+    const row=document.createElement("div"); row.className="task";
+    const check=document.createElement("button"); check.className="check"+(task.completed?" done":""); check.textContent=task.completed?"✓":""; check.setAttribute("aria-label","Toggle task");
+    check.onclick=async()=>{try{await request(`/api/tasks/${task.id}`,{method:"PATCH"});await loadTasks()}catch(e){notice.textContent=e.message}};
+    const title=document.createElement("span"); title.className="task-title"+(task.completed?" done":""); title.textContent=task.title;
+    const del=document.createElement("button"); del.className="delete"; del.textContent="Delete";
+    del.onclick=async()=>{try{await request(`/api/tasks/${task.id}`,{method:"DELETE"});await loadTasks()}catch(e){notice.textContent=e.message}};
+    row.append(check,title,del);list.append(row);
+  });
+}
+async function loadTasks(){
+  try{
+    const [result,health]=await Promise.all([request("/api/tasks"),request("/api/health")]);
+    render(result.tasks);
+    document.getElementById("apiStatus").textContent="Healthy";
+    document.getElementById("cacheSource").textContent=result.source==="redis-cache"?"⚡ Served from Redis cache":"✓ Connected to PostgreSQL";
+  }catch(e){
+    document.getElementById("apiStatus").textContent="Offline";
+    document.getElementById("cacheSource").textContent="Check Docker services";
+    list.innerHTML='<div class="empty">Could not connect to the API. Check that all containers are healthy.</div>';
+    notice.textContent=e.message;
+  }
+}
+document.getElementById("taskForm").addEventListener("submit",async e=>{
+  e.preventDefault();notice.textContent="";
+  const input=document.getElementById("taskInput");
+  try{await request("/api/tasks",{method:"POST",body:JSON.stringify({title:input.value})});input.value="";await loadTasks()}
+  catch(error){notice.textContent=error.message}
+});
+loadTasks();
+</script>
+</body>
+</html>
