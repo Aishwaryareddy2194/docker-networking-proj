@@ -34,10 +34,10 @@ Open **http://localhost:3000** in your browser. Add a few tasks and mark one com
 
 ```bash
 docker network ls
-docker network inspect docker-networking-assignment_frontend-net
-docker network inspect docker-networking-assignment_backend-net
+docker network inspect docker-networking-frontend-net
+docker network inspect docker-networking-backend-net
 docker volume ls
-docker volume inspect docker-networking-assignment_postgres-data
+docker volume inspect docker-networking-postgres-data
 ```
 
 Compose may prefix resource names with the project directory name. Use the actual names shown by `docker network ls` / `docker volume ls`.
